@@ -1,0 +1,193 @@
+import { scratchUnavailable } from './scratch-directory.js';
+
+const resultPageSize = 256 * 1024;
+const resultPageCount = 4;
+
+function bufferResult(handle) {
+  const pages = new Map();
+  let size = 0;
+  let storedSize = 0;
+
+  function writePage(offset, page) {
+    for (let written = page.first; written < page.end;) {
+      const count = handle.write(page.bytes.subarray(written, page.end), { at: offset + written });
+      if (count <= 0) throw new Error('Could not write the operation result.');
+      written += count;
+      storedSize = Math.max(storedSize, offset + written);
+    }
+    page.first = resultPageSize;
+    page.end = 0;
+  }
+
+  function pageAt(start) {
+    const cached = pages.get(start);
+    if (cached) {
+      pages.delete(start);
+      pages.set(start, cached);
+      return cached;
+    }
+
+    let bytes;
+    if (pages.size === resultPageCount) {
+      const [oldest, page] = pages.entries().next().value;
+      writePage(oldest, page);
+      pages.delete(oldest);
+      bytes = page.bytes;
+      bytes.fill(0);
+    } else bytes = new Uint8Array(resultPageSize);
+
+    const end = Math.min(resultPageSize, storedSize - start);
+    for (let read = 0; read < end;) {
+      const count = handle.read(bytes.subarray(read, end), { at: start + read });
+      if (count <= 0) throw new Error('Could not read the operation result.');
+      read += count;
+    }
+    const page = { bytes, first: resultPageSize, end: 0 };
+    pages.set(start, page);
+    return page;
+  }
+
+  function flush() {
+    for (const [offset, page] of pages) writePage(offset, page);
+    handle.flush();
+  }
+
+  return {
+    read(target, { at }) {
+      const count = Math.min(target.length, Math.max(0, size - at));
+      for (let read = 0; read < count;) {
+        const position = at + read;
+        const offset = position % resultPageSize;
+        const length = Math.min(count - read, resultPageSize - offset);
+        target.set(pageAt(position - offset).bytes.subarray(offset, offset + length), read);
+        read += length;
+      }
+      return count;
+    },
+    write(source, { at }) {
+      for (let written = 0; written < source.length;) {
+        const position = at + written;
+        const offset = position % resultPageSize;
+        const length = Math.min(source.length - written, resultPageSize - offset);
+        const page = pageAt(position - offset);
+        page.bytes.set(source.subarray(written, written + length), offset);
+        page.first = Math.min(page.first, offset);
+        page.end = Math.max(page.end, offset + length);
+        written += length;
+      }
+      if (source.length) size = Math.max(size, at + source.length);
+      return source.length;
+    },
+    truncate(length) {
+      if (length !== 0) flush();
+      handle.truncate(length);
+      pages.clear();
+      size = storedSize = length;
+    },
+    flush,
+    close() {
+      try { flush(); }
+      finally {
+        pages.clear();
+        handle.close();
+      }
+    },
+  };
+}
+
+export async function createResultStorage(fs, output, directory, slotsNeeded, scratchPaths = [], bufferResults = false) {
+  if (!directory || !globalThis.FileSystemFileHandle?.prototype.createSyncAccessHandle) return;
+
+  const slots = [];
+  const mapped = new WeakMap();
+  const temporaryPrefix = '/result/.' + output.split('/').at(-1) + '.';
+  const { mknod, unlink } = fs;
+  let closed = false;
+  function close() {
+    if (closed) return;
+    closed = true;
+    fs.mknod = mknod;
+    fs.unlink = unlink;
+    let firstError;
+    for (const { handle, buffered } of slots) {
+      try { (buffered ?? handle).close(); }
+      catch (error) { firstError ??= error; }
+    }
+    if (firstError) throw firstError;
+  }
+
+  try {
+    for (let index = 0; index < slotsNeeded + scratchPaths.length; index++) {
+      const file = await directory.getFileHandle(String(index), { create: true });
+      slots.push({ file, handle: await file.createSyncAccessHandle(), used: false });
+    }
+  } catch (error) {
+    close();
+    if (scratchUnavailable(error)) return;
+    throw error;
+  }
+
+  fs.mknod = function (path, mode, ...args) {
+    const node = mknod.call(this, path, mode, ...args);
+    // Revit names temporary files after the result. NwcIO uses an independent name.
+    const isTemporary = path.endsWith('.tmp') &&
+      (path.startsWith(temporaryPrefix) || /^\/result\/nwcio-[0-9a-f]{32}\.tmp$/.test(path));
+    if (!fs.isFile(mode) || (path !== output && !isTemporary && !scratchPaths.includes(path))) return node;
+    const slot = slots.find(item => !item.used);
+    if (!slot) return node;
+    slot.used = true;
+    mapped.set(node, slot);
+    if (bufferResults && !scratchPaths.includes(path)) slot.buffered = bufferResult(slot.handle);
+    const handle = slot.buffered ?? slot.handle;
+    const { setattr } = node.node_ops;
+    node.node_ops = { ...node.node_ops, setattr(target, { size, ...attrs }) {
+      if (size !== undefined) {
+        handle.truncate(size);
+        target.usedBytes = size;
+      }
+      setattr(target, attrs);
+    } };
+    node.stream_ops = {
+      llseek: node.stream_ops.llseek,
+      fsync() { handle.flush(); return 0; },
+      read(stream, buffer, offset, length, position) {
+        const count = Math.min(length, Math.max(0, node.usedBytes - position));
+        return count ? handle.read(buffer.subarray(offset, offset + count), { at: position }) : 0;
+      },
+      write(stream, buffer, offset, length, position) {
+        for (let written = 0; written < length;) {
+          const count = handle.write(buffer.subarray(offset + written, offset + length), { at: position + written });
+          if (count <= 0) throw new fs.ErrnoError(29);
+          written += count;
+        }
+        node.usedBytes = Math.max(node.usedBytes, position + length);
+        return length;
+      },
+    };
+    return node;
+  };
+
+  fs.unlink = function (path) {
+    const { object: node } = fs.analyzePath(path);
+    const slot = node && mapped.get(node);
+    unlink.call(this, path);
+    if (!slot) return;
+    (slot.buffered ?? slot.handle).truncate(0);
+    slot.buffered = undefined;
+    slot.used = false;
+    mapped.delete(node);
+  };
+
+  return {
+    close,
+    async result(name) {
+      const node = fs.lookupPath(output).node;
+      const slot = mapped.get(node);
+      if (!slot) return;
+      close();
+      const file = await slot.file.getFile();
+      if (file.size !== node.usedBytes) throw new Error('The saved file has an unexpected length.');
+      return new File([file], name);
+    },
+  };
+}
