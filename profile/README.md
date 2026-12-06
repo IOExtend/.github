@@ -32,7 +32,7 @@ IOExtend is a set of independent .NET engines, each reading one family of BIM or
 | **[IfcIO](https://github.com/IOExtend/IfcIO)** | `.ifc`, `.ifczip` | Reads and writes ISO 10303-21 STEP for buildingSMART IFC2x3 CV 2.0 and IFC4, spatial hierarchy, properties and meshes, `IfcApi` facade, 5D cost schedules, IDS 1.0 audit, JSON export; `IfcIO.Scene` converts a model into an IOScene scene. *Frozen, bug fixes only:* HTML viewer, glTF/OBJ export, clash, measure, grids, diff, BCF 2.1, 4D work-schedule logic | [![Docs](https://img.shields.io/badge/Docs-Online-A855F7?style=flat-square&logo=github)](https://ioextend.github.io/IfcIO/) | [![NuGet](https://img.shields.io/nuget/v/IfcIO?style=flat-square&color=A855F7&logo=nuget)](https://www.nuget.org/packages/IfcIO) | [![Release](https://img.shields.io/github/v/release/IOExtend/IfcIO?style=flat-square&color=A855F7)](https://github.com/IOExtend/IfcIO/releases) | `Electric Violet` `#A855F7` |
 | **[DwgIO](https://github.com/IOExtend/DwgIO)** | `.dwg` (AutoCAD R2004, R2010, R2013, R2018) | Version detection (R13–R2018), section container and decompression, drawing metadata, thumbnail and handle map, LINE/CIRCLE/ARC/POINT geometry, JSON export. R13–R2000 and R2007 are planned | [![Docs](https://img.shields.io/badge/Docs-Online-38BDF8?style=flat-square&logo=github)](https://ioextend.github.io/DwgIO/) | [![NuGet](https://img.shields.io/nuget/v/DwgIO?style=flat-square&color=38BDF8&logo=nuget)](https://www.nuget.org/packages/DwgIO) | [![Release](https://img.shields.io/github/v/release/IOExtend/DwgIO?style=flat-square&color=38BDF8)](https://github.com/IOExtend/DwgIO/releases) | `Sky Blue` `#38BDF8` |
 | **[PlaIO](https://github.com/IOExtend/PlaIO)** | `.pla`, `.pln` (Archicad 27, 29, 30), `.bimx` cover | File kind detection, container header, `BL`/`DY` block index, raw and zero-mask payload decoding, object directory search, BIMx PNG cover, text reports and directory JSON. Preview: elements, parameters and geometry are not read | [![Docs](https://img.shields.io/badge/Docs-Online-EC4899?style=flat-square&logo=github)](https://ioextend.github.io/PlaIO/) | [![NuGet](https://img.shields.io/nuget/v/PlaIO?style=flat-square&color=EC4899&logo=nuget)](https://www.nuget.org/packages/PlaIO) | [![Release](https://img.shields.io/github/v/release/IOExtend/PlaIO?style=flat-square&color=EC4899)](https://github.com/IOExtend/PlaIO/releases) | `Pink` `#EC4899` |
-| **[TdbIO](https://github.com/IOExtend/TdbIO)** | `.db1`, `.db2`, DBV@, `.nc1`, `.tpl`, `.rpt`, `.xsr` (Tekla Structures) | Kind detection from the content, gzip unpacking with size and CRC-32 checks, model database header, id map, text chains and save dates, table sections walked to the last byte with rows as raw bytes, id range and GUID map files, DSTV NC parts, template block trees, report pages, text or JSON output. Preview: rows are not decoded into parts, assemblies or other model objects, drawing files are only recognised, and nothing is written | [![Docs](https://img.shields.io/badge/Docs-Online-22C55E?style=flat-square&logo=github)](https://ioextend.github.io/TdbIO/) | [![NuGet](https://img.shields.io/nuget/v/TdbIO?style=flat-square&color=22C55E&logo=nuget)](https://www.nuget.org/packages/TdbIO) | [![Release](https://img.shields.io/github/v/release/IOExtend/TdbIO?style=flat-square&color=22C55E)](https://github.com/IOExtend/TdbIO/releases) | `Green` `#22C55E` |
+| **[TdbIO](https://github.com/IOExtend/TdbIO)** | `.db1`, `.db2`, DBV@, `.dg`, `.dg.dpm`, `.lay`, `.trb`, `.nc1`, `.tpl`, `.rpt`, `.xsr` (Tekla Structures) | Reads model databases, typed objects and their relationships, drawing data, layouts, snapshots, DSTV NC files, templates and reports. Exports native JSON and legacy IFC2x3/IFC4. [`TdbIO.Scene`](https://www.nuget.org/packages/TdbIO.Scene) converts supported geometry, classes, saved views and reference models to IOScene. The CLI also exports standalone HTML. Approximate or missing part geometry is reported as conversion warnings. Preview, read-only | [![Docs](https://img.shields.io/badge/Docs-Online-22C55E?style=flat-square&logo=github)](https://ioextend.github.io/TdbIO/) | [![NuGet](https://img.shields.io/nuget/v/TdbIO?style=flat-square&color=22C55E&logo=nuget)](https://www.nuget.org/packages/TdbIO) | [![Release](https://img.shields.io/github/v/release/IOExtend/TdbIO?style=flat-square&color=22C55E)](https://github.com/IOExtend/TdbIO/releases) | `Green` `#22C55E` |
 | **[PclIO](https://github.com/IOExtend/PclIO)** | Point clouds: `.e57`, `.rcp`/`.rcs`, `.lgsx`/`.lgs`, `.ptg`, `.fls`, `.srf`, `.c3db`, `.las`/`.laz`/`.copc.laz`, `.pcd`, `.ply`, `.pts`, `.ptx`, `.xyz`, `.sbf`, `.pnts`, Potree, EPT, `.bin` (CCB2) | Content-based format detection, scans with bounds, transforms and metadata, streaming point reads with a limit and a subsampling step, LAS 1.2/1.4, XYZ, PTS and JSON export, `pclio` CLI. `PclIO.Scene` turns a cloud into an IOScene scene in metres: one element per scan, point geometry with normals, scan properties as text; it awaits its first release | [![Docs](https://img.shields.io/badge/Docs-Online-2DD4BF?style=flat-square&logo=github)](https://ioextend.github.io/PclIO/) | [![NuGet](https://img.shields.io/nuget/v/PclIO?style=flat-square&color=2DD4BF&logo=nuget)](https://www.nuget.org/packages/PclIO) | [![Release](https://img.shields.io/github/v/release/IOExtend/PclIO?style=flat-square&color=2DD4BF)](https://github.com/IOExtend/PclIO/releases) | `Teal` `#2DD4BF` |
 
 ### Scene model and viewer
@@ -66,12 +66,14 @@ flowchart LR
 
   IfcIO --> IfcIOScene["IfcIO.Scene"]
   RvtIO --> RvtIOScene["RvtIO.Scene"]
+  TdbIO --> TdbIOScene["TdbIO.Scene"]
   NwcIO --> NwcIOScene["NwcIO.Scene"]
   DwgIO -.-> DwgIOScene["DwgIO.Scene (planned)"]
   PclIO -.-> PclIOScene["PclIO.Scene (awaiting release)"]
 
   IfcIOScene --> IOScene["IOScene<br/>scene model + JSON"]
   RvtIOScene --> IOScene
+  TdbIOScene --> IOScene
   NwcIOScene --> IOScene
   DwgIOScene -.-> IOScene
   PclIOScene -.-> IOScene
@@ -97,19 +99,20 @@ flowchart LR
   class IfcIO ifcio
   class DwgIO dwgio
   class PlaIO plaio
-  class TdbIO tdbio
+  class TdbIO,TdbIOScene tdbio
   class PclIO pclio
   class IOViewer viewer
   class IOScene scene
   class DwgIOScene,PclIOScene,IOCoord,IOSceneFormats planned
 ```
 
-Arrows show data flow. Solid arrows show released code. Dashed arrows mark preview or planned integrations. `IOCoord` and `IOScene.Formats` are optional packages in the IOScene repository. Each depends on IOScene, whose scene contract can be installed independently. PlaIO has no scene adapter. The `TdbIO.Scene` adapter is on TdbIO's main branch awaiting release. The `PclIO.Scene` adapter is in review on PclIO and ships with the engine's next release.
+Arrows show data flow. Solid arrows show released code. Dashed arrows mark preview or planned integrations. `IOCoord` and `IOScene.Formats` are optional packages in the IOScene repository. Each depends on IOScene, whose scene contract can be installed independently. PlaIO has no scene adapter. The `PclIO.Scene` adapter is in review on PclIO and ships with the engine's next release.
 
 | Piece | Status |
 |:---|:---|
 | IOScene | 0.1.2 on NuGet, a patch line of 0.1.0, the first stable release |
 | IfcIO.Scene, RvtIO.Scene, NwcIO.Scene | On NuGet with their engines: `IfcIO.Scene` 0.11.1, `RvtIO.Scene` 0.4.0 and `NwcIO.Scene` 0.13.0 |
+| TdbIO.Scene | [0.3.0 on NuGet](https://www.nuget.org/packages/TdbIO.Scene/0.3.0), released with `TdbIO` |
 | PclIO.Scene | In review on PclIO: one element per scan, point geometry in metres, scan properties as text; ships with the engine's next release |
 | IOViewer on IOScene | 0.3.1 on NuGet; 0.3.0 was a breaking API change from 0.2.0 |
 | `ioviewer` with `.ifc`, `.ifczip`, `.rvt` input | In `IOViewer.Cli` from 0.3.0; an error of the engine gives exit code 4 after the output is written. From 0.3.1, a `--serve` preview server that cannot start or fails gives exit code 5, whatever the input |
@@ -174,6 +177,7 @@ dotnet add package IOScene
 dotnet add package IfcIO.Scene
 dotnet add package RvtIO.Scene
 dotnet add package NwcIO.Scene
+dotnet add package TdbIO.Scene
 
 # Standalone WebGL/HTML viewer generator
 dotnet add package IOViewer
