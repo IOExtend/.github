@@ -30,17 +30,17 @@ IOExtend is a set of independent .NET engines, each reading one family of BIM or
 | **[RvtIO](https://github.com/IOExtend/RvtIO)** | `.rvt`, `.rfa` (Revit 2020–2026 tested, 2027 partial) | Elements, parameters, geometry, file metadata and project information, `FilteredElementCollector` queries, triangle meshes with one shared mesh per family symbol (`ElementMeshes`), IFC2X3 and JSON export; `RvtIO.Scene` turns a project into an IOScene scene. The main branch also has PDF printing and limited RVT/RFA save-as and record rewriting for local non-workshared files | [![Docs](https://img.shields.io/badge/Docs-Online-F2A33A?style=flat-square&logo=github)](https://ioextend.github.io/RvtIO/) | [![NuGet](https://img.shields.io/nuget/v/RvtIO?style=flat-square&color=F2A33A&logo=nuget)](https://www.nuget.org/packages/RvtIO) | [![Release](https://img.shields.io/github/v/release/IOExtend/RvtIO?style=flat-square&color=F2A33A)](https://github.com/IOExtend/RvtIO/releases) | `Amber` `#F2A33A` |
 | **[NwcIO](https://github.com/IOExtend/NwcIO)** | `.nwc`, `.nwd`, `.nwf` (Navisworks 2016–2026 tested) | Scene hierarchy, meshes, materials decoded from the file, element GUIDs and IFC GlobalIds, property tabs and properties; viewpoints and redlines; JSON export; writes `.nwc` in a layout tested with NwcIO. Opening these files in Autodesk Navisworks remains unverified; `NwcIO.Scene` turns a model file into an IOScene scene in metres with element GUIDs, IFC GlobalIds, property tabs and file materials. The main branch also decodes scene trees with partition nodes (`.nwd`) and linked Revit placements. *Frozen, bug fixes only:* IFC2X3/IFC4, glTF, OBJ and HTML export, clash detection, grouping and matrix, HTML clash report, BCF 2.1, measure, grids, revision diff, TimeLiner, selection and search sets, appearance profiler, mesh clipper, Navisworks XML | [![Docs](https://img.shields.io/badge/Docs-Online-3B82F6?style=flat-square&logo=github)](https://ioextend.github.io/NwcIO/) | [![NuGet](https://img.shields.io/nuget/v/NwcIO?style=flat-square&color=3B82F6&logo=nuget)](https://www.nuget.org/packages/NwcIO) | [![Release](https://img.shields.io/github/v/release/IOExtend/NwcIO?style=flat-square&color=3B82F6)](https://github.com/IOExtend/NwcIO/releases) | `Azure Blue` `#3B82F6` |
 | **[IfcIO](https://github.com/IOExtend/IfcIO)** | `.ifc`, `.ifczip` | Reads and writes ISO 10303-21 STEP for buildingSMART IFC2x3 CV 2.0 and IFC4, spatial hierarchy, properties and meshes, `IfcApi` facade, 5D cost schedules, IDS 1.0 audit, JSON export; `IfcIO.Scene` converts a model into an IOScene scene. *Frozen, bug fixes only:* HTML viewer, glTF/OBJ export, clash, measure, grids, diff, BCF 2.1, 4D work-schedule logic | [![Docs](https://img.shields.io/badge/Docs-Online-A855F7?style=flat-square&logo=github)](https://ioextend.github.io/IfcIO/) | [![NuGet](https://img.shields.io/nuget/v/IfcIO?style=flat-square&color=A855F7&logo=nuget)](https://www.nuget.org/packages/IfcIO) | [![Release](https://img.shields.io/github/v/release/IOExtend/IfcIO?style=flat-square&color=A855F7)](https://github.com/IOExtend/IfcIO/releases) | `Electric Violet` `#A855F7` |
-| **[DwgIO](https://github.com/IOExtend/DwgIO)** | `.dwg` (AutoCAD R2004, R2010, R2013, R2018) | Version detection (R13–R2018), section container and decompression, drawing metadata, thumbnail and handle map, LINE/CIRCLE/ARC/POINT geometry, JSON export. R13–R2000 and R2007 are planned | [![Docs](https://img.shields.io/badge/Docs-Online-38BDF8?style=flat-square&logo=github)](https://ioextend.github.io/DwgIO/) | [![NuGet](https://img.shields.io/nuget/v/DwgIO?style=flat-square&color=38BDF8&logo=nuget)](https://www.nuget.org/packages/DwgIO) | [![Release](https://img.shields.io/github/v/release/IOExtend/DwgIO?style=flat-square&color=38BDF8)](https://github.com/IOExtend/DwgIO/releases) | `Sky Blue` `#38BDF8` |
+| **[DwgIO](https://github.com/IOExtend/DwgIO)** | `.dwg` (AutoCAD R2004, R2010, R2013, R2018) | Version detection (R13–R2018), section container and decompression, drawing metadata, thumbnail and handle map, LINE/CIRCLE/ARC/POINT geometry and JSON export; [DwgIO.Scene](https://www.nuget.org/packages/DwgIO.Scene) provides IOScene conversion and export APIs. The CLI writes scene JSON, OBJ, GLB, SVG and offline HTML with a 2D drawing mode. R13–R2000 and R2007 are planned | [![Docs](https://img.shields.io/badge/Docs-Online-38BDF8?style=flat-square&logo=github)](https://ioextend.github.io/DwgIO/) | [![NuGet](https://img.shields.io/nuget/v/DwgIO?style=flat-square&color=38BDF8&logo=nuget)](https://www.nuget.org/packages/DwgIO) | [![Release](https://img.shields.io/github/v/release/IOExtend/DwgIO?style=flat-square&color=38BDF8)](https://github.com/IOExtend/DwgIO/releases) | `Sky Blue` `#38BDF8` |
 | **[PlaIO](https://github.com/IOExtend/PlaIO)** | `.pla`, `.pln` (Archicad 27, 29, 30), `.bimx` cover | File kind detection, container header, `BL`/`DY` block index, raw and zero-mask payload decoding, object directory search, BIMx PNG cover, text reports and directory JSON. Preview: elements, parameters and geometry are not read | [![Docs](https://img.shields.io/badge/Docs-Online-EC4899?style=flat-square&logo=github)](https://ioextend.github.io/PlaIO/) | [![NuGet](https://img.shields.io/nuget/v/PlaIO?style=flat-square&color=EC4899&logo=nuget)](https://www.nuget.org/packages/PlaIO) | [![Release](https://img.shields.io/github/v/release/IOExtend/PlaIO?style=flat-square&color=EC4899)](https://github.com/IOExtend/PlaIO/releases) | `Pink` `#EC4899` |
 | **[TdbIO](https://github.com/IOExtend/TdbIO)** | `.db1`, `.db2`, DBV@, `.dg`, `.dg.dpm`, `.lay`, `.trb`, `.nc1`, `.tpl`, `.rpt`, `.xsr` (Tekla Structures) | Reads model databases, typed objects and their relationships, drawing data, layouts, snapshots, DSTV NC files, templates and reports. Exports native JSON and legacy IFC2x3/IFC4. [`TdbIO.Scene`](https://www.nuget.org/packages/TdbIO.Scene) converts supported geometry, classes, saved views and reference models to IOScene. The CLI also exports standalone HTML. Approximate or missing part geometry is reported as conversion warnings. Preview, read-only | [![Docs](https://img.shields.io/badge/Docs-Online-22C55E?style=flat-square&logo=github)](https://ioextend.github.io/TdbIO/) | [![NuGet](https://img.shields.io/nuget/v/TdbIO?style=flat-square&color=22C55E&logo=nuget)](https://www.nuget.org/packages/TdbIO) | [![Release](https://img.shields.io/github/v/release/IOExtend/TdbIO?style=flat-square&color=22C55E)](https://github.com/IOExtend/TdbIO/releases) | `Green` `#22C55E` |
-| **[PclIO](https://github.com/IOExtend/PclIO)** | Point clouds: `.e57`, `.rcp`/`.rcs`, `.lgsx`/`.lgs`, `.ptg`, `.fls`, `.srf`, `.c3db`, `.las`/`.laz`/`.copc.laz`, `.pcd`, `.ply`, `.pts`, `.ptx`, `.xyz`, `.sbf`, `.pnts`, Potree, EPT, `.bin` (CCB2) | Content-based format detection, scans with bounds, transforms and metadata, streaming point reads with a limit and a subsampling step, LAS 1.2/1.4, XYZ, PTS and JSON export, `pclio` CLI. `PclIO.Scene` turns a cloud into an IOScene scene in metres: one element per scan, point geometry with normals, scan properties as text; it awaits its first release | [![Docs](https://img.shields.io/badge/Docs-Online-2DD4BF?style=flat-square&logo=github)](https://ioextend.github.io/PclIO/) | [![NuGet](https://img.shields.io/nuget/v/PclIO?style=flat-square&color=2DD4BF&logo=nuget)](https://www.nuget.org/packages/PclIO) | [![Release](https://img.shields.io/github/v/release/IOExtend/PclIO?style=flat-square&color=2DD4BF)](https://github.com/IOExtend/PclIO/releases) | `Teal` `#2DD4BF` |
+| **[PclIO](https://github.com/IOExtend/PclIO)** | Point clouds: `.e57`, `.rcp`/`.rcs`, `.lgsx`/`.lgs`, `.ptg`, `.fls`, `.srf`, `.c3db`, `.las`/`.laz`/`.copc.laz`, `.pcd`, `.ply`, `.pts`, `.ptx`, `.xyz`, `.sbf`, `.pnts`, Potree, EPT, `.bin` (CCB2) | Content-based format detection, scans with bounds, transforms and metadata, streaming point reads with a limit and a subsampling step, LAS 1.2/1.4, XYZ, PTS and JSON export, `pclio` CLI. `PclIO.Scene` turns a cloud into an IOScene scene in metres: one element per scan, point geometry with normals, scan properties as text; it ships with the engine | [![Docs](https://img.shields.io/badge/Docs-Online-2DD4BF?style=flat-square&logo=github)](https://ioextend.github.io/PclIO/) | [![NuGet](https://img.shields.io/nuget/v/PclIO?style=flat-square&color=2DD4BF&logo=nuget)](https://www.nuget.org/packages/PclIO) | [![Release](https://img.shields.io/github/v/release/IOExtend/PclIO?style=flat-square&color=2DD4BF)](https://github.com/IOExtend/PclIO/releases) | `Teal` `#2DD4BF` |
 
 ### Scene model and viewer
 
 | Project | Primary Formats | Key Capabilities | Documentation | NuGet | Release | Brand Palette |
 |:---|:---|:---|:---:|:---:|:---:|:---:|
 | **[IOScene](https://github.com/IOExtend/IOScene)** | Scene `.json` (`"Kind": "ioscene"`) | Neutral scene model for tessellated BIM and CAD data: elements, instanced geometry, materials, typed properties, models, levels, grids, viewpoints, 4D schedules, clash results. Metres, right-handed, Z up. `SceneJson` reader/writer and `Validate()`. No dependencies. Stable from 0.1.0: a patch adds or fixes, a breaking change waits for 0.2.0 | [![Docs](https://img.shields.io/badge/Docs-Contract-10B981?style=flat-square&logo=github)](https://github.com/IOExtend/IOScene/blob/main/docs/contract.md) | [![NuGet](https://img.shields.io/nuget/v/IOScene?style=flat-square&color=10B981&logo=nuget)](https://www.nuget.org/packages/IOScene) | [![Release](https://img.shields.io/github/v/release/IOExtend/IOScene?style=flat-square&color=10B981)](https://github.com/IOExtend/IOScene/releases) | `Emerald` `#10B981` |
-| **[IOViewer](https://github.com/IOExtend/IOViewer)** | `.glb`, `.obj`, JSON; `.ifc`, `.ifczip`, `.rvt` with the tool → `.html` | One self-contained HTML file that works offline (three.js embedded): model tree and properties, view cube, up to six section planes or a section box, distance measurement, viewpoints and tour, clash results, 4D schedule player, Russian and English interface. Built on IOScene from 0.3.0; the `ioviewer` tool reads IFC and Revit files through `IfcIO.Scene` and `RvtIO.Scene`. It does not read `.nwc` files: the tool takes a Navisworks model as an IOScene scene `.json` written with `NwcIO.Scene`, and the library takes the `SceneDocument` directly | [![Docs](https://img.shields.io/badge/Docs-Online-06B6D4?style=flat-square&logo=github)](https://ioextend.github.io/IOViewer/) | [![NuGet](https://img.shields.io/nuget/v/IOViewer?style=flat-square&color=06B6D4&logo=nuget)](https://www.nuget.org/packages/IOViewer) | [![Release](https://img.shields.io/github/v/release/IOExtend/IOViewer?style=flat-square&color=06B6D4)](https://github.com/IOExtend/IOViewer/releases) | `Cyan` `#06B6D4` |
+| **[IOViewer](https://github.com/IOExtend/IOViewer)** | `.glb`, `.obj`, JSON; `.ifc`, `.ifczip`, `.rvt`, `.nwc` and supported point clouds with the tool → `.html` | One self-contained HTML file that works offline (three.js embedded): model tree and properties, view cube, up to six section planes or a section box, distance measurement, viewpoints and tour, clash results, 4D schedule player, Russian and English interface. Built on IOScene from 0.3.0; the `ioviewer` tool reads IFC, Revit, Navisworks caches and supported point clouds through `IfcIO.Scene`, `RvtIO.Scene`, `NwcIO.Scene` and `PclIO.Scene`. The library takes the `SceneDocument` directly | [![Docs](https://img.shields.io/badge/Docs-Online-06B6D4?style=flat-square&logo=github)](https://ioextend.github.io/IOViewer/) | [![NuGet](https://img.shields.io/nuget/v/IOViewer?style=flat-square&color=06B6D4&logo=nuget)](https://www.nuget.org/packages/IOViewer) | [![Release](https://img.shields.io/github/v/release/IOExtend/IOViewer?style=flat-square&color=06B6D4)](https://github.com/IOExtend/IOViewer/releases) | `Cyan` `#06B6D4` |
 
 ---
 
@@ -68,15 +68,15 @@ flowchart LR
   RvtIO --> RvtIOScene["RvtIO.Scene"]
   TdbIO --> TdbIOScene["TdbIO.Scene"]
   NwcIO --> NwcIOScene["NwcIO.Scene"]
-  DwgIO -.-> DwgIOScene["DwgIO.Scene (planned)"]
-  PclIO -.-> PclIOScene["PclIO.Scene (awaiting release)"]
+  DwgIO --> DwgIOScene["DwgIO.Scene.Adapter"]
+  PclIO --> PclIOScene["PclIO.Scene"]
 
   IfcIOScene --> IOScene["IOScene<br/>scene model + JSON"]
   RvtIOScene --> IOScene
   TdbIOScene --> IOScene
   NwcIOScene --> IOScene
-  DwgIOScene -.-> IOScene
-  PclIOScene -.-> IOScene
+  DwgIOScene --> IOScene
+  PclIOScene --> IOScene
 
   IOScene --> IOViewer["IOViewer + ioviewer CLI"]
   IOScene -.-> IOCoord["IOCoord (preview)"]
@@ -97,31 +97,31 @@ flowchart LR
   class RvtIO rvt
   class NwcIO nwc
   class IfcIO ifcio
-  class DwgIO dwgio
+  class DwgIO,DwgIOScene dwgio
   class PlaIO plaio
   class TdbIO,TdbIOScene tdbio
-  class PclIO pclio
+  class PclIO,PclIOScene pclio
   class IOViewer viewer
   class IOScene scene
-  class DwgIOScene,PclIOScene,IOCoord,IOSceneFormats planned
+  class IOCoord,IOSceneFormats planned
 ```
 
-Arrows show data flow. Solid arrows show released code. Dashed arrows mark preview or planned integrations. `IOCoord` and `IOScene.Formats` are optional packages in the IOScene repository. Each depends on IOScene, whose scene contract can be installed independently. PlaIO has no scene adapter. The `PclIO.Scene` adapter is in review on PclIO and ships with the engine's next release.
+Arrows show data flow. Solid arrows show released code. Dashed arrows mark preview or planned integrations. `IOCoord` and `IOScene.Formats` are optional packages in the IOScene repository. Each depends on IOScene, whose scene contract can be installed independently. PlaIO has no scene adapter. The `DwgIO.Scene.Adapter` package exposes the DWG-to-scene conversion; `DwgIO.Scene` also includes the compatibility export APIs.
 
 | Piece | Status |
 |:---|:---|
-| IOScene | 0.1.2 on NuGet, a patch line of 0.1.0, the first stable release |
-| IfcIO.Scene, RvtIO.Scene, NwcIO.Scene | On NuGet with their engines: `IfcIO.Scene` 0.11.1, `RvtIO.Scene` 0.4.0 and `NwcIO.Scene` 0.13.0 |
-| TdbIO.Scene | [0.3.0 on NuGet](https://www.nuget.org/packages/TdbIO.Scene/0.3.0), released with `TdbIO` |
-| PclIO.Scene | In review on PclIO: one element per scan, point geometry in metres, scan properties as text; ships with the engine's next release |
-| IOViewer on IOScene | 0.3.1 on NuGet; 0.3.0 was a breaking API change from 0.2.0 |
+| IOScene | [Published on NuGet](https://www.nuget.org/packages/IOScene), stable from 0.1.0 |
+| IfcIO.Scene, RvtIO.Scene, NwcIO.Scene | On NuGet with their engines: [IfcIO.Scene](https://www.nuget.org/packages/IfcIO.Scene), [RvtIO.Scene](https://www.nuget.org/packages/RvtIO.Scene) and [NwcIO.Scene](https://www.nuget.org/packages/NwcIO.Scene) |
+| TdbIO.Scene | [Published on NuGet](https://www.nuget.org/packages/TdbIO.Scene), released with `TdbIO` |
+| PclIO.Scene | [Published on NuGet](https://www.nuget.org/packages/PclIO.Scene), released with PclIO: one element per scan, point geometry in metres, scan properties as text |
+| IOViewer on IOScene | [Published on NuGet](https://www.nuget.org/packages/IOViewer); 0.3.0 was a breaking API change from 0.2.0 |
 | `ioviewer` with `.ifc`, `.ifczip`, `.rvt` input | In `IOViewer.Cli` from 0.3.0; an error of the engine gives exit code 4 after the output is written. From 0.3.1, a `--serve` preview server that cannot start or fails gives exit code 5, whatever the input |
-| Navisworks models in IOViewer | The library takes the `SceneDocument` from `NwcIO.Scene`; the `ioviewer` tool takes it as an IOScene scene `.json` and does not read `.nwc` files yet |
-| DwgIO.Scene | Planned |
-| IOScene.Formats | [0.1.0-preview.1](https://github.com/IOExtend/IOScene/releases/tag/tools-v0.1.0-preview.1) with GLB and OBJ import and export |
-| IOCoord | [0.1.0-preview.1](https://github.com/IOExtend/IOScene/releases/tag/tools-v0.1.0-preview.1) with clash checks, measurement, grids, revision comparison and BCF 2.1 export |
+| Navisworks caches and point clouds in IOViewer | [IOViewer.Cli](https://www.nuget.org/packages/IOViewer.Cli) supports direct `.nwc` and supported point-cloud input (e.g. `.e57`, `.las`, `.rcs`); the library accepts the `SceneDocument` from the corresponding adapter |
+| DwgIO.Scene | [Published on NuGet](https://www.nuget.org/packages/DwgIO.Scene) with DwgIO; scene conversion and compatibility export APIs |
+| IOScene.Formats | [Preview on NuGet](https://www.nuget.org/packages/IOScene.Formats) with GLB and OBJ import and export |
+| IOCoord | [Preview on NuGet](https://www.nuget.org/packages/IOCoord) with clash checks, measurement, grids, revision comparison and BCF 2.1 export |
 
-A Revit or IFC model becomes a viewer in one step: `ioviewer project.rvt -o viewer.html` (or `model.ifc`). For a Navisworks cache, run `nwcio model.nwc --scene model.scene.json` with NwcIO.Cli 0.13.0 or later, then `ioviewer model.scene.json -o viewer.html`.
+A Revit model, IFC model, Navisworks cache or supported point cloud becomes a viewer in one step: `ioviewer project.rvt -o viewer.html` (or `model.ifc`, `model.nwc`, `scan.e57`). You can also export a scene first, for example `nwcio model.nwc --scene model.scene.json`, then `ioviewer model.scene.json -o viewer.html`. For DWG use `dwgio drawing.dwg drawing.html --mode 2d`.
 
 **Versioning.** In 0.x a patch release adds or fixes and a minor release may break. A dependent references one IOScene line as `[0.N.0, 0.N+1.0-0.0)` (nuget.org refuses the shorter bound `-0` in a dependency), and an adapter pins its engine as `[X.Y.Z]`. Releases go in order: IOScene, then the engines with their adapters, then IOViewer.
 
@@ -177,7 +177,9 @@ dotnet add package IOScene
 dotnet add package IfcIO.Scene
 dotnet add package RvtIO.Scene
 dotnet add package NwcIO.Scene
+dotnet add package DwgIO.Scene
 dotnet add package TdbIO.Scene
+dotnet add package PclIO.Scene
 
 # Standalone WebGL/HTML viewer generator
 dotnet add package IOViewer
@@ -226,8 +228,13 @@ pclio export scan.e57 scan.xyz --step 10
 # Generate a standalone HTML viewer from a GLB model
 ioviewer model.glb -o viewer.html
 
-# Or straight from a Revit or IFC model, read through RvtIO.Scene and IfcIO.Scene
+# Or straight from a Revit, IFC, Navisworks cache or point-cloud model
 ioviewer project.rvt -o viewer.html
+ioviewer model.nwc -o navisworks.html
+ioviewer scan.e57 -o scan.html
+
+# Export an AutoCAD-style 2D drawing viewer with DwgIO.Cli
+dwgio drawing.dwg drawing.html --mode 2d
 ```
 
 ---
