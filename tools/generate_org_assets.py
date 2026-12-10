@@ -1,7 +1,7 @@
-import os
-import math
-import numpy as np
-from PIL import Image, ImageDraw, ImageFont
+import argparse
+from pathlib import Path
+
+from PIL import Image, ImageDraw
 
 # 6x9 pixel grid for each character:
 # 3: Highlight, 2: Bright tone, 1: Mid tone, ' ': Empty
@@ -362,29 +362,36 @@ def build_banner(width=1280, height=360):
     return img
 
 def main():
-    out_dir = r'C:\Users\maxah\source\repos\IOExtend-github\profile'
-    os.makedirs(out_dir, exist_ok=True)
+    parser = argparse.ArgumentParser(description="Generate IOExtend organization graphics.")
+    parser.add_argument(
+        "--output-dir",
+        type=Path,
+        default=Path(__file__).resolve().parent.parent / "profile",
+        help="Output directory (default: profile/ next to the repository's tools/ directory).",
+    )
+    out_dir = parser.parse_args().output_dir
+    out_dir.mkdir(parents=True, exist_ok=True)
 
     # 1. Avatar options
     # Spectrum (Amber -> Blue -> Violet)
     av_spectrum = build_avatar(mode="spectrum", size=512)
-    av_spectrum.save(os.path.join(out_dir, 'avatar.png'))
-    av_spectrum.save(os.path.join(out_dir, 'avatar-spectrum.png'))
+    av_spectrum.save(out_dir / 'avatar.png')
+    av_spectrum.save(out_dir / 'avatar-spectrum.png')
     print("Saved avatar.png (spectrum)")
 
     # Triad Split (Blue 'I', Violet 'O', Amber shadow)
     av_triad = build_avatar(mode="triad", size=512)
-    av_triad.save(os.path.join(out_dir, 'avatar-triad.png'))
+    av_triad.save(out_dir / 'avatar-triad.png')
     print("Saved avatar-triad.png")
 
     # Cyber Cyan / Violet
     av_cyber = build_avatar(mode="cyan_violet", size=512)
-    av_cyber.save(os.path.join(out_dir, 'avatar-cyber.png'))
+    av_cyber.save(out_dir / 'avatar-cyber.png')
     print("Saved avatar-cyber.png")
 
     # 2. Hero Banner (1280x360)
     banner = build_banner(1280, 360)
-    banner.save(os.path.join(out_dir, 'banner.png'))
+    banner.save(out_dir / 'banner.png')
     print("Saved banner.png")
 
 if __name__ == '__main__':
