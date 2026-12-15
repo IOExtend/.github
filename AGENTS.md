@@ -8,7 +8,7 @@
 ## Documentation and assets
 
 - Verify claims in `profile/README.md` against each project’s current README, API documentation and published releases/packages. Distinguish implementation on `main` from released features, and partial support from verified interoperability. Check links, package names and badges when modifying them.
-- The source for the profile graphics is `tools/generate_org_assets.py` (Python, NumPy, Pillow). For a generator or graphics change, inspect the generator and its configured output first; run it in a disposable location with an appropriate output directory, then check the generated PNG dimensions, transparency, visual appearance and pixel-level differences from the previous assets. Do not run a machine-specific output path unchanged. Commit only intentional generated-asset changes.
+- The source for the profile graphics is `tools/generate_org_assets.py` (Python and Pillow). For a generator or graphics change, inspect the generator and its configured output first; run it in a disposable location with an appropriate output directory, then check the generated PNG dimensions, transparency, visual appearance and pixel-level differences from the previous assets. Do not run a machine-specific output path unchanged. Commit only intentional generated-asset changes.
 - For documentation-only changes, inspect the Markdown rendering, verify affected links and paths, and review the final diff. Report actual checks and anything not run; do not claim a build or test pass without evidence.
 
 ## Clean-room and privacy
