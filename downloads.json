@@ -1,0 +1,65 @@
+{
+  "packages": {
+    "DwgIO": {
+      "DwgIO": 444,
+      "DwgIO.Cli": 389,
+      "DwgIO.Scene": 262,
+      "DwgIO.Scene.Adapter": 259
+    },
+    "IOScene": {
+      "IOCoord": 817,
+      "IOScene": 16248,
+      "IOScene.Formats": 1561
+    },
+    "IOViewer": {
+      "IOViewer": 3505,
+      "IOViewer.Cli": 1135,
+      "IOViewer.Cli.any": 394,
+      "IOViewer.Cli.linux-x64": 385,
+      "IOViewer.Cli.osx-arm64": 382,
+      "IOViewer.Cli.win-x64": 412
+    },
+    "IfcIO": {
+      "IfcIO": 6028,
+      "IfcIO.Cli": 1517,
+      "IfcIO.Scene": 1100
+    },
+    "NwcIO": {
+      "NwcIO": 11485,
+      "NwcIO.Cli": 3815,
+      "NwcIO.Scene": 1960
+    },
+    "PclIO": {
+      "PclIO": 1081,
+      "PclIO.Cli": 575,
+      "PclIO.Scene": 898
+    },
+    "PlaIO": {
+      "PlaIO": 194,
+      "PlaIO.Cli": 152,
+      "PlaIO.Scene": 0
+    },
+    "RvtIO": {
+      "RvtIO": 3514,
+      "RvtIO.Cli": 2592,
+      "RvtIO.Scene": 2268
+    },
+    "TdbIO": {
+      "TdbIO": 1997,
+      "TdbIO.Cli": 517,
+      "TdbIO.Scene": 261
+    }
+  },
+  "totals": {
+    "DwgIO": 1354,
+    "IOExtend": 66147,
+    "IOScene": 18626,
+    "IOViewer": 6213,
+    "IfcIO": 8645,
+    "NwcIO": 17260,
+    "PclIO": 2554,
+    "PlaIO": 346,
+    "RvtIO": 8374,
+    "TdbIO": 2775
+  }
+}
