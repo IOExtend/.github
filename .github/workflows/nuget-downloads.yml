@@ -1,0 +1,46 @@
+name: NuGet downloads
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/nuget-downloads.yml
+      - tools/nuget_downloads.py
+      - tools/test_nuget_downloads.py
+  schedule:
+    - cron: '17 4 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: nuget-downloads
+
+jobs:
+  refresh:
+    if: github.repository == 'IOExtend/.github' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - run: python3 -m unittest discover -s tools -p test_nuget_downloads.py
+      - name: Update the statistics branch
+        run: |
+          stats="$RUNNER_TEMP/nuget-stats"
+          ref=$(git ls-remote --heads origin refs/heads/nuget-stats)
+          if [[ -n "$ref" ]]; then
+            git fetch --depth=1 origin refs/heads/nuget-stats
+            git worktree add -b nuget-stats "$stats" FETCH_HEAD
+          else
+            git worktree add --orphan -b nuget-stats "$stats"
+          fi
+
+          python3 tools/nuget_downloads.py "$stats"
+          git -C "$stats" add -- downloads.json README.md
+          if git -C "$stats" diff --cached --quiet; then
+            exit 0
+          fi
+          git -C "$stats" -c user.name='github-actions[bot]' \
+            -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+            commit -m 'Refresh NuGet download counts'
+          git push origin refs/heads/nuget-stats
