@@ -7,7 +7,8 @@ This repository hosts global assets, community health files, and the organizatio
 
 ## NuGet download badges
 
-[NuGet downloads](.github/workflows/nuget-downloads.yml) runs daily at 04:17 UTC,
+[NuGet downloads](.github/workflows/nuget-downloads.yml) is scheduled every six hours
+(04:17, 10:17, 16:17 and 22:17 UTC). It also runs
 on changes to the collector or workflow on `main`, and on manual dispatch.
 It writes [the breakdown](https://github.com/IOExtend/.github/blob/nuget-stats/README.md)
 and `downloads.json` to the separate `nuget-stats` branch. Only this repository
