@@ -3,63 +3,63 @@
     "DwgIO": {
       "DwgIO": 537,
       "DwgIO.Cli": 498,
-      "DwgIO.Scene": 334,
+      "DwgIO.Scene": 335,
       "DwgIO.Scene.Adapter": 341
     },
     "IOScene": {
-      "IOCoord": 1027,
-      "IOScene": 19080,
-      "IOScene.Formats": 2167
+      "IOCoord": 1034,
+      "IOScene": 19363,
+      "IOScene.Formats": 2181
     },
     "IOViewer": {
-      "IOViewer": 4193,
-      "IOViewer.Cli": 1281,
-      "IOViewer.Cli.any": 475,
+      "IOViewer": 4214,
+      "IOViewer.Cli": 1283,
+      "IOViewer.Cli.any": 476,
       "IOViewer.Cli.linux-x64": 492,
       "IOViewer.Cli.osx-arm64": 453,
       "IOViewer.Cli.win-x64": 484
     },
     "IfcIO": {
-      "IfcIO": 6811,
-      "IfcIO.Cli": 1634,
-      "IfcIO.Scene": 1327
+      "IfcIO": 6856,
+      "IfcIO.Cli": 1636,
+      "IfcIO.Scene": 1335
     },
     "NwcIO": {
-      "NwcIO": 13467,
-      "NwcIO.Cli": 4024,
-      "NwcIO.Scene": 2208
+      "NwcIO": 13656,
+      "NwcIO.Cli": 4045,
+      "NwcIO.Scene": 2222
     },
     "PclIO": {
-      "PclIO": 1321,
-      "PclIO.Cli": 661,
-      "PclIO.Scene": 1117
+      "PclIO": 1337,
+      "PclIO.Cli": 665,
+      "PclIO.Scene": 1124
     },
     "PlaIO": {
       "PlaIO": 270,
-      "PlaIO.Cli": 255,
+      "PlaIO.Cli": 256,
       "PlaIO.Scene": 64
     },
     "RvtIO": {
-      "RvtIO": 3901,
-      "RvtIO.Cli": 2775,
-      "RvtIO.Scene": 2591
+      "RvtIO": 3953,
+      "RvtIO.Cli": 2791,
+      "RvtIO.Scene": 2624
     },
     "TdbIO": {
-      "TdbIO": 2150,
-      "TdbIO.Cli": 593,
+      "TdbIO": 2166,
+      "TdbIO.Cli": 597,
       "TdbIO.Scene": 331
     }
   },
   "totals": {
-    "DwgIO": 1710,
-    "IOExtend": 76862,
-    "IOScene": 22274,
-    "IOViewer": 7378,
-    "IfcIO": 9772,
-    "NwcIO": 19699,
-    "PclIO": 3099,
-    "PlaIO": 589,
-    "RvtIO": 9267,
-    "TdbIO": 3074
+    "DwgIO": 1711,
+    "IOExtend": 77619,
+    "IOScene": 22578,
+    "IOViewer": 7402,
+    "IfcIO": 9827,
+    "NwcIO": 19923,
+    "PclIO": 3126,
+    "PlaIO": 590,
+    "RvtIO": 9368,
+    "TdbIO": 3094
   }
 }
