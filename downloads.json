@@ -1,65 +1,65 @@
 {
   "packages": {
     "DwgIO": {
-      "DwgIO": 527,
-      "DwgIO.Cli": 467,
-      "DwgIO.Scene": 326,
-      "DwgIO.Scene.Adapter": 331
+      "DwgIO": 537,
+      "DwgIO.Cli": 498,
+      "DwgIO.Scene": 334,
+      "DwgIO.Scene.Adapter": 341
     },
     "IOScene": {
-      "IOCoord": 983,
-      "IOScene": 18419,
-      "IOScene.Formats": 2077
+      "IOCoord": 1027,
+      "IOScene": 19080,
+      "IOScene.Formats": 2167
     },
     "IOViewer": {
-      "IOViewer": 4057,
-      "IOViewer.Cli": 1250,
-      "IOViewer.Cli.any": 467,
-      "IOViewer.Cli.linux-x64": 451,
-      "IOViewer.Cli.osx-arm64": 445,
-      "IOViewer.Cli.win-x64": 475
+      "IOViewer": 4193,
+      "IOViewer.Cli": 1281,
+      "IOViewer.Cli.any": 475,
+      "IOViewer.Cli.linux-x64": 492,
+      "IOViewer.Cli.osx-arm64": 453,
+      "IOViewer.Cli.win-x64": 484
     },
     "IfcIO": {
-      "IfcIO": 6702,
-      "IfcIO.Cli": 1595,
-      "IfcIO.Scene": 1282
+      "IfcIO": 6811,
+      "IfcIO.Cli": 1634,
+      "IfcIO.Scene": 1327
     },
     "NwcIO": {
-      "NwcIO": 13130,
-      "NwcIO.Cli": 3995,
-      "NwcIO.Scene": 2156
+      "NwcIO": 13467,
+      "NwcIO.Cli": 4024,
+      "NwcIO.Scene": 2208
     },
     "PclIO": {
-      "PclIO": 1276,
-      "PclIO.Cli": 651,
-      "PclIO.Scene": 1072
+      "PclIO": 1321,
+      "PclIO.Cli": 661,
+      "PclIO.Scene": 1117
     },
     "PlaIO": {
-      "PlaIO": 261,
-      "PlaIO.Cli": 247,
-      "PlaIO.Scene": 56
+      "PlaIO": 270,
+      "PlaIO.Cli": 255,
+      "PlaIO.Scene": 64
     },
     "RvtIO": {
-      "RvtIO": 3809,
-      "RvtIO.Cli": 2740,
-      "RvtIO.Scene": 2524
+      "RvtIO": 3901,
+      "RvtIO.Cli": 2775,
+      "RvtIO.Scene": 2591
     },
     "TdbIO": {
-      "TdbIO": 2098,
-      "TdbIO.Cli": 583,
-      "TdbIO.Scene": 321
+      "TdbIO": 2150,
+      "TdbIO.Cli": 593,
+      "TdbIO.Scene": 331
     }
   },
   "totals": {
-    "DwgIO": 1651,
-    "IOExtend": 74773,
-    "IOScene": 21479,
-    "IOViewer": 7145,
-    "IfcIO": 9579,
-    "NwcIO": 19281,
-    "PclIO": 2999,
-    "PlaIO": 564,
-    "RvtIO": 9073,
-    "TdbIO": 3002
+    "DwgIO": 1710,
+    "IOExtend": 76862,
+    "IOScene": 22274,
+    "IOViewer": 7378,
+    "IfcIO": 9772,
+    "NwcIO": 19699,
+    "PclIO": 3099,
+    "PlaIO": 589,
+    "RvtIO": 9267,
+    "TdbIO": 3074
   }
 }
